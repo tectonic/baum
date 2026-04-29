@@ -1590,6 +1590,6 @@ trait NestedSet
      */
     public static function softDeletesEnabled()
     {
-        return with(new static())->areSoftDeletesEnabled();
+        return in_array(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses_recursive(static::class));
     }
 }
